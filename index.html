@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="forest">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Triple Town — 森林合併建城</title>
+  <meta name="description" content="離線優先 PWA 益智合併建城遊戲，支援經典無盡模式與限時挑戰模式。" />
+  <meta name="theme-color" content="#ffb7c5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Triple Town" />
+  <link rel="icon" type="image/png" href="./icon.png" />
+  <link rel="apple-touch-icon" href="./icon.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./css/themes.css" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- ==================== HOME / MODE MENU ==================== -->
+    <section id="home-screen" class="screen home-screen" aria-label="遊戲首頁與模式選擇">
+      <div class="home-topbar">
+        <div class="coin-pill" id="home-coins-pill" aria-label="目前金幣">
+          <span class="coin-dot" aria-hidden="true"></span>
+          <span id="home-coins" class="num">200</span>
+        </div>
+        <div class="home-topbar-actions">
+          <button id="home-theme-btn" class="icon-btn" type="button" aria-label="切換深色與森林主題" title="切換主題"></button>
+          <button id="home-settings-btn" class="icon-btn" type="button" aria-label="開啟設定" title="設定"></button>
+        </div>
+      </div>
+
+      <header class="home-hero">
+        <img src="./icon.png" alt="Triple Town 小熊圖示" class="home-logo" width="96" height="96" />
+        <h1 class="home-title">Triple Town</h1>
+        <p class="home-subtitle">三消合併建城 · 離線優先 PWA</p>
+      </header>
+
+      <main class="home-modes">
+        <!-- Endless Mode Card -->
+        <article class="mode-card endless-card">
+          <div class="mode-card-header">
+            <div>
+              <span class="mode-tag">🌿 經典玩法</span>
+              <h2>經典無盡模式</h2>
+            </div>
+            <div class="mode-best">
+              <span class="mode-best-label">最高分</span>
+              <strong id="home-endless-best" class="num">0</strong>
+            </div>
+          </div>
+          <p class="mode-desc">細細思量每一步，合成浮空城與寶箱，進度自動存檔隨時續玩。</p>
+          <div class="mode-actions">
+            <button id="btn-continue-endless" class="btn btn-primary" type="button">繼續遊玩</button>
+            <button id="btn-new-endless" class="btn btn-secondary" type="button">開新局</button>
+          </div>
+        </article>
+
+        <!-- Timed Mode Card -->
+        <article class="mode-card timed-card">
+          <div class="mode-card-header">
+            <div>
+              <span class="mode-tag timed-tag">⏱️ 疾速連擊</span>
+              <h2>限時挑戰模式</h2>
+            </div>
+          </div>
+          <p class="mode-desc">快速合併累積最高 3.0X 倍率，觸發 4 消、連鎖、圍熊與開寶箱獲得加時獎勵！</p>
+          <div class="timed-diff-grid" id="timed-diff-grid">
+            <button class="diff-btn" data-difficulty="easy" type="button">
+              <span class="diff-name">🌿 輕鬆場</span>
+              <span class="diff-time">2 分鐘</span>
+              <span class="diff-best">最高 <b id="home-timed-best-easy" class="num">0</b></span>
+            </button>
+            <button class="diff-btn diff-btn-featured" data-difficulty="standard" type="button">
+              <span class="diff-name">⏱️ 標準場</span>
+              <span class="diff-time">1 分 30 秒</span>
+              <span class="diff-best">最高 <b id="home-timed-best-standard" class="num">0</b></span>
+            </button>
+            <button class="diff-btn" data-difficulty="blitz" type="button">
+              <span class="diff-name">⚡ 極速場</span>
+              <span class="diff-time">1 分鐘</span>
+              <span class="diff-best">最高 <b id="home-timed-best-blitz" class="num">0</b></span>
+            </button>
+          </div>
+        </article>
+      </main>
+    </section>
+
+    <!-- ==================== GAME SCREEN ==================== -->
+    <section id="game-screen" class="screen game-screen hidden" aria-label="遊戲主畫面">
+      <!-- Classic Endless Top HUD -->
+      <header id="classic-hud" class="classic-hud">
+        <div class="hud-stats">
+          <div class="stat-pill">
+            <span class="stat-label">分數</span>
+            <strong id="classic-score" class="stat-value num">0</strong>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-label">最高分</span>
+            <strong id="classic-best" class="stat-value num">0</strong>
+          </div>
+          <div class="stat-pill coin-stat">
+            <span class="stat-label">金幣</span>
+            <strong id="classic-coins" class="stat-value num">200</strong>
+          </div>
+        </div>
+        <div class="hud-quick-actions">
+          <button id="classic-theme-btn" class="icon-btn icon-btn-sm" type="button" aria-label="切換主題" title="切換主題"></button>
+          <button id="classic-home-btn" class="icon-btn icon-btn-sm" type="button" aria-label="返回首頁" title="返回首頁"></button>
+        </div>
+      </header>
+
+      <!-- Timed Mode 2x2 Dark Translucent Dashboard -->
+      <header id="timed-hud" class="timed-hud hidden">
+        <div class="timed-dashboard" role="status" aria-live="polite">
+          <!-- Top-Left: Score -->
+          <div class="dash-cell dash-score">
+            <span id="timed-score-val" class="dash-big num">0</span>
+            <span class="dash-sub">pts</span>
+          </div>
+          <!-- Top-Right: Multiplier -->
+          <div class="dash-cell dash-mult">
+            <div class="dash-mult-row">
+              <span id="timed-mult-val" class="dash-big num">1.0X</span>
+              <span class="dash-sub">bonus</span>
+            </div>
+            <div class="mult-heat-track" aria-hidden="true">
+              <div id="timed-mult-heat" class="mult-heat-fill"></div>
+            </div>
+          </div>
+          <!-- Bottom-Left: Current Piece -->
+          <div class="dash-cell dash-piece">
+            <div id="timed-piece-icon" class="dash-piece-icon" aria-hidden="true"></div>
+            <span id="timed-piece-text" class="dash-piece-label">放置草叢</span>
+          </div>
+          <!-- Bottom-Right: Remaining Time -->
+          <div class="dash-cell dash-timer" id="timed-timer-cell">
+            <span id="timed-time-val" class="dash-big num">1:30</span>
+            <span class="dash-sub">remaining</span>
+          </div>
+        </div>
+
+        <!-- Right-aligned 3 square icon buttons right below the 2x2 dashboard -->
+        <div class="timed-subbar">
+          <div class="timed-coin-mini">
+            <span class="coin-dot" aria-hidden="true"></span>
+            <span id="timed-coins" class="num">200</span>
+          </div>
+          <div class="timed-right-btns">
+            <button id="timed-hold-btn" class="sq-btn" type="button" aria-label="暫存格或切換物件" title="暫存格 (Hold)">
+              <span id="timed-hold-slot" class="sq-btn-inner"></span>
+              <span class="sq-btn-tag">暫存</span>
+            </button>
+            <button id="timed-settings-btn" class="sq-btn" type="button" aria-label="暫停並開啟設定" title="設定（暫停）"></button>
+            <button id="timed-home-btn" class="sq-btn" type="button" aria-label="暫停並返回首頁" title="回首頁"></button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Central 6x6 Board -->
+      <main class="board-stage" id="board-stage">
+        <div id="float-layer" class="float-layer" aria-hidden="true"></div>
+        <div class="board-frame">
+          <div id="board" class="board-grid" role="grid" aria-label="6乘6遊戲棋盤"></div>
+        </div>
+        <div id="preview-banner" class="preview-banner hidden" aria-live="polite"></div>
+      </main>
+
+      <!-- Bottom Toolbar (Single-Hand Friendly) -->
+      <footer class="bottom-bar" id="bottom-bar">
+        <button id="btn-hold" class="tool-btn hold-btn" type="button" aria-label="暫存格 Hold">
+          <span class="tool-label">暫存</span>
+          <div id="hold-icon" class="tool-piece-box"></div>
+        </button>
+
+        <div class="queue-pill" aria-label="當前與下一個物件">
+          <div class="queue-slot current-slot">
+            <span class="queue-tag">當前</span>
+            <div id="current-piece-icon" class="queue-icon"></div>
+            <span id="current-piece-name" class="queue-name">草叢</span>
+          </div>
+          <div class="queue-divider" aria-hidden="true">›</div>
+          <div class="queue-slot next-slot">
+            <span class="queue-tag">下一個</span>
+            <div id="next-piece-icon" class="queue-icon next-icon"></div>
+          </div>
+        </div>
+
+        <button id="btn-shop" class="tool-btn" type="button" aria-label="道具商店">
+          <span class="tool-icon" id="icon-shop-wrap"></span>
+          <span class="tool-label">商店</span>
+        </button>
+
+        <button id="btn-undo" class="tool-btn" type="button" aria-label="悔棋">
+          <span class="tool-badge num" id="undo-badge">3</span>
+          <span class="tool-icon" id="icon-undo-wrap"></span>
+          <span class="tool-label">悔棋</span>
+        </button>
+
+        <button id="btn-settings" class="tool-btn" type="button" aria-label="設定">
+          <span class="tool-icon" id="icon-settings-wrap"></span>
+          <span class="tool-label">設定</span>
+        </button>
+      </footer>
+    </section>
+
+    <!-- ==================== SHOP MODAL ==================== -->
+    <div id="shop-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="shop-title">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 id="shop-title">道具商店</h3>
+          <button class="modal-close" data-close-modal="shop-modal" type="button" aria-label="關閉">✕</button>
+        </div>
+        <div class="shop-balance">
+          持有金幣：<strong id="shop-coins" class="num">200</strong>
+        </div>
+        <div class="shop-list">
+          <div class="shop-item">
+            <div class="shop-item-icon" id="shop-crystal-icon"></div>
+            <div class="shop-item-info">
+              <strong>萬能水晶</strong>
+              <p>自動變成能與周圍湊成 3 消的最高階物件；若無法合併則變石頭。</p>
+            </div>
+            <button id="btn-buy-crystal" class="btn btn-primary btn-sm" type="button">80 金幣</button>
+          </div>
+          <div class="shop-item">
+            <div class="shop-item-icon" id="shop-bot-icon"></div>
+            <div class="shop-item-info">
+              <strong>清除機器人</strong>
+              <p>點擊場上任一物件（含小熊、石頭、墓碑）立即移除並空出格子。</p>
+            </div>
+            <button id="btn-buy-bot" class="btn btn-primary btn-sm" type="button">100 金幣</button>
+          </div>
+        </div>
+        <p class="shop-hint">購買後會直接替換為當前待放置道具，原手持物件會自動順延不浪費。</p>
+      </div>
+    </div>
+
+    <!-- ==================== SETTINGS MODAL ==================== -->
+    <div id="settings-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="modal-card modal-card-scroll">
+        <div class="modal-header">
+          <h3 id="settings-title">遊戲設定</h3>
+          <button class="modal-close" data-close-modal="settings-modal" type="button" aria-label="關閉">✕</button>
+        </div>
+
+        <div class="settings-section">
+          <label class="setting-row">
+            <span>視覺主題</span>
+            <select id="setting-theme" class="setting-select">
+              <option value="forest">柔和森林草地</option>
+              <option value="dark">深色星夜模式</option>
+            </select>
+          </label>
+          <label class="setting-row">
+            <span>音效靜音</span>
+            <input id="setting-mute" type="checkbox" class="toggle-input" />
+          </label>
+          <label class="setting-row">
+            <span>點擊確認模式（點一下預覽、再點放置）</span>
+            <input id="setting-confirm-tap" type="checkbox" class="toggle-input" />
+          </label>
+        </div>
+
+        <div class="settings-section">
+          <h4>存檔備份（JSON 匯出 / 匯入）</h4>
+          <p class="setting-note">包含經典無盡進度、限時三難度最高分與金幣。</p>
+          <div class="btn-row">
+            <button id="btn-export-copy" class="btn btn-secondary btn-sm" type="button">複製 JSON</button>
+            <button id="btn-export-file" class="btn btn-secondary btn-sm" type="button">下載存檔</button>
+          </div>
+          <textarea id="json-import-area" class="json-area" rows="3" placeholder="貼上備份 JSON 內容以還原進度…"></textarea>
+          <div class="btn-row">
+            <button id="btn-import-text" class="btn btn-primary btn-sm" type="button">匯入貼上內容</button>
+            <label class="btn btn-secondary btn-sm file-btn">
+              選擇 JSON 檔
+              <input id="json-file-input" type="file" accept=".json,application/json" hidden />
+            </label>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <h4>離線快取維護</h4>
+          <p class="setting-note">更新新版程式與圖示，<strong>不會清空</strong>您的遊戲紀錄與金幣。</p>
+          <button id="btn-force-refresh" class="btn btn-warn btn-full" type="button">強制更新快取（保留遊戲存檔）</button>
+        </div>
+
+        <div class="settings-section" id="settings-endless-actions">
+          <button id="btn-restart-from-settings" class="btn btn-danger-outline btn-full" type="button">重新開始本局</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== HOME CONFIRM MODAL ==================== -->
+    <div id="home-confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="home-confirm-title">
+      <div class="modal-card modal-card-sm">
+        <div class="modal-header">
+          <h3 id="home-confirm-title">返回首頁？</h3>
+          <button class="modal-close" data-close-modal="home-confirm-modal" type="button" aria-label="關閉">✕</button>
+        </div>
+        <p id="home-confirm-desc" class="modal-desc">限時挑戰已暫停。確定要結束本場挑戰並返回模式選單嗎？</p>
+        <div class="btn-row">
+          <button id="btn-cancel-home" class="btn btn-secondary" type="button">繼續遊戲</button>
+          <button id="btn-confirm-home" class="btn btn-primary" type="button">返回首頁</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== GAME OVER / SETTLEMENT MODAL ==================== -->
+    <div id="gameover-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="gameover-title">
+      <div class="modal-card modal-card-sm">
+        <div class="gameover-head">
+          <div id="gameover-badge" class="gameover-badge hidden">🏆 新紀錄！</div>
+          <h3 id="gameover-title">本局結算</h3>
+          <p id="gameover-subtitle" class="gameover-subtitle">棋盤已滿，城鎮建設完成！</p>
+        </div>
+
+        <div class="gameover-stats" id="gameover-stats">
+          <div class="go-stat">
+            <span>最終得分</span>
+            <strong id="go-score" class="num">0</strong>
+          </div>
+          <div class="go-stat">
+            <span>歷史最高</span>
+            <strong id="go-best" class="num">0</strong>
+          </div>
+          <div class="go-stat" id="go-extra-row">
+            <span id="go-extra-label">最高建築</span>
+            <strong id="go-extra-val">大樹</strong>
+          </div>
+          <div class="go-stat">
+            <span>本局金幣</span>
+            <strong id="go-coins" class="num">+0</strong>
+          </div>
+        </div>
+
+        <div class="gameover-actions">
+          <button id="btn-go-undo" class="btn btn-secondary btn-full hidden" type="button">悔棋最後一步</button>
+          <button id="btn-go-retry" class="btn btn-primary btn-full" type="button">再玩一局</button>
+          <button id="btn-go-home" class="btn btn-secondary btn-full" type="button">返回首頁</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

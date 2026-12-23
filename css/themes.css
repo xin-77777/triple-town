@@ -1,0 +1,87 @@
+/* Dual Theme Tokens: Soft Forest Meadow (Default) & Dark Starlight Forest */
+
+:root,
+[data-theme="forest"] {
+  --bg-page: linear-gradient(165deg, #e8f5e9 0%, #f4f9f1 48%, #e4f1e6 100%);
+  --bg-card: rgba(255, 255, 255, 0.88);
+  --bg-card-solid: #ffffff;
+  --bg-card-subtle: #f1f7f0;
+  --border-card: rgba(45, 106, 79, 0.16);
+  --shadow-card: 0 8px 24px rgba(34, 84, 61, 0.1);
+
+  --text-primary: #1b3a2b;
+  --text-secondary: #4a6b59;
+  --text-muted: #6c8778;
+
+  --accent: #2d936c;
+  --accent-strong: #1e7353;
+  --accent-soft: rgba(45, 147, 108, 0.14);
+  --accent-warm: #e67e22;
+  --coin-bg: #fff6d6;
+  --coin-text: #9a5b00;
+  --coin-border: #f5cf6b;
+
+  --board-frame: linear-gradient(145deg, #9c6f44, #7c5230);
+  --board-frame-border: #633e21;
+  --board-inner-bg: #7cb56b;
+  --cell-a: #a7d78c;
+  --cell-b: #97cb7b;
+  --cell-border: rgba(45, 92, 46, 0.15);
+  --cell-hover: rgba(255, 255, 255, 0.35);
+  --cell-merge-glow: rgba(255, 224, 102, 0.65);
+
+  --toolbar-bg: rgba(255, 255, 255, 0.92);
+  --modal-backdrop: rgba(16, 36, 26, 0.52);
+
+  /* Timed 2x2 dark translucent dashboard */
+  --dash-bg: rgba(18, 32, 26, 0.84);
+  --dash-cell-bg: rgba(255, 255, 255, 0.08);
+  --dash-border: rgba(255, 255, 255, 0.15);
+  --dash-text: #f8fafc;
+  --dash-sub: rgba(226, 232, 240, 0.78);
+  --dash-urgent: #ff5e3a;
+  --sq-btn-bg: rgba(20, 36, 29, 0.84);
+  --sq-btn-text: #f8fafc;
+}
+
+[data-theme="dark"] {
+  --bg-page: linear-gradient(165deg, #0f1b18 0%, #132320 50%, #0c1715 100%);
+  --bg-card: rgba(24, 42, 37, 0.9);
+  --bg-card-solid: #1a2e28;
+  --bg-card-subtle: #142520;
+  --border-card: rgba(148, 210, 189, 0.16);
+  --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.42);
+
+  --text-primary: #ecf7f1;
+  --text-secondary: #a7c4b5;
+  --text-muted: #7da08f;
+
+  --accent: #38b282;
+  --accent-strong: #2b946a;
+  --accent-soft: rgba(56, 178, 130, 0.2);
+  --accent-warm: #f59e0b;
+  --coin-bg: rgba(245, 158, 11, 0.18);
+  --coin-text: #fcd34d;
+  --coin-border: rgba(251, 191, 36, 0.35);
+
+  --board-frame: linear-gradient(145deg, #273e36, #1b2d27);
+  --board-frame-border: #3a5b4f;
+  --board-inner-bg: #1c3329;
+  --cell-a: #244033;
+  --cell-b: #1e372b;
+  --cell-border: rgba(148, 210, 189, 0.1);
+  --cell-hover: rgba(116, 198, 157, 0.22);
+  --cell-merge-glow: rgba(251, 191, 36, 0.55);
+
+  --toolbar-bg: rgba(22, 39, 34, 0.94);
+  --modal-backdrop: rgba(4, 10, 8, 0.72);
+
+  --dash-bg: rgba(10, 18, 16, 0.88);
+  --dash-cell-bg: rgba(255, 255, 255, 0.07);
+  --dash-border: rgba(148, 210, 189, 0.2);
+  --dash-text: #f8fafc;
+  --dash-sub: rgba(203, 213, 225, 0.78);
+  --dash-urgent: #ff6b4a;
+  --sq-btn-bg: rgba(22, 39, 34, 0.92);
+  --sq-btn-text: #ecf7f1;
+}
