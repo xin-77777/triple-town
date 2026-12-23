@@ -544,45 +544,55 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
 }
 
 .timed-coin-mini {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
+  gap: 5px;
+  padding: 5px 10px;
   border-radius: 999px;
   background: var(--coin-bg);
   color: var(--coin-text);
   border: 1.5px solid var(--coin-border);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 800;
+  flex-shrink: 0;
+}
+
+.timed-coin-mini .coin-dot {
+  width: 13px;
+  height: 13px;
 }
 
 .timed-next-mini {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
+  gap: 4px;
+  padding: 4px 8px;
   border-radius: 999px;
   background: var(--bg-card);
   border: 1.5px solid var(--border-card);
+  flex-shrink: 0;
 }
 
 .timed-next-label {
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 800;
   color: var(--text-muted);
   white-space: nowrap;
 }
 
 .timed-next-icon {
-  width: 26px;
-  height: 26px;
+  width: 24px;
+  height: 24px;
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
 }
 
 .timed-next-icon svg {
@@ -592,14 +602,15 @@ body {
 
 .timed-right-btns {
   display: flex;
-  gap: 8px;
+  gap: 6px;
   margin-left: auto;
+  flex-shrink: 0;
 }
 
 .sq-btn {
-  width: 46px;
-  height: 46px;
-  border-radius: 14px;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
   border: 1.5px solid var(--dash-border);
   background: var(--sq-btn-bg);
   color: var(--sq-btn-text);
@@ -612,6 +623,7 @@ body {
   backdrop-filter: blur(8px);
   box-shadow: 0 5px 14px rgba(0, 0, 0, 0.18);
   transition: transform 0.12s ease;
+  flex-shrink: 0;
 }
 
 .sq-btn:active {
@@ -619,13 +631,13 @@ body {
 }
 
 .sq-btn svg {
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
 }
 
 .sq-btn-inner {
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -638,11 +650,11 @@ body {
 
 .sq-btn-tag {
   position: absolute;
-  bottom: -6px;
-  font-size: 10px;
+  bottom: -5px;
+  font-size: 9.5px;
   font-weight: 800;
-  padding: 1px 5px;
-  border-radius: 6px;
+  padding: 1px 4px;
+  border-radius: 5px;
   background: var(--accent);
   color: #fff;
 }
@@ -1333,6 +1345,11 @@ body {
 @media (max-width: 380px) {
   .dash-big { font-size: 19px; }
   .dash-piece-label { font-size: 13.5px; }
+  .timed-subbar { gap: 4px; }
+  .timed-coin-mini { padding: 4px 8px; font-size: 13px; }
+  .timed-next-mini { padding: 3px 7px; }
+  .timed-right-btns { gap: 5px; }
+  .sq-btn { width: 39px; height: 39px; }
   .tool-btn { height: 54px; }
   .queue-name { font-size: 15.5px; }
   .board-frame { width: min(100%, calc(100dvh - 275px)); }
