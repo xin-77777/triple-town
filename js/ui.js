@@ -81,6 +81,7 @@ export class UIController {
     const isTimed = mode === 'timed';
     $('classic-hud').classList.toggle('hidden', isTimed);
     $('timed-hud').classList.toggle('hidden', !isTimed);
+    $('piece-queue-bar').classList.toggle('hidden', isTimed);
     $('settings-endless-actions').classList.toggle('hidden', isTimed);
   }
 
@@ -95,6 +96,7 @@ export class UIController {
       const pieceDef = TILES[state.currentPiece] || TILES.grass;
       $('timed-piece-icon').innerHTML = getTileSvg(state.currentPiece);
       $('timed-piece-text').textContent = pieceDef.actionText || `放置${pieceDef.name}`;
+      $('timed-next-icon').innerHTML = getTileSvg(state.nextPiece);
 
       // Right-aligned hold button icon
       const timedHoldSlot = $('timed-hold-slot');

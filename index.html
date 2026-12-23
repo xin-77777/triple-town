@@ -146,6 +146,10 @@
             <span class="coin-dot" aria-hidden="true"></span>
             <span id="timed-coins" class="num">200</span>
           </div>
+          <div class="timed-next-mini" aria-label="下一個物件">
+            <span class="timed-next-label">下一個</span>
+            <div id="timed-next-icon" class="timed-next-icon"></div>
+          </div>
           <div class="timed-right-btns">
             <button id="timed-hold-btn" class="sq-btn" type="button" aria-label="暫存格或切換物件" title="暫存格 (Hold)">
               <span id="timed-hold-slot" class="sq-btn-inner"></span>
@@ -160,20 +164,9 @@
       <!-- Central 6x6 Board -->
       <main class="board-stage" id="board-stage">
         <div id="float-layer" class="float-layer" aria-hidden="true"></div>
-        <div class="board-frame">
-          <div id="board" class="board-grid" role="grid" aria-label="6乘6遊戲棋盤"></div>
-        </div>
-        <div id="preview-banner" class="preview-banner hidden" aria-live="polite"></div>
-      </main>
 
-      <!-- Bottom Toolbar (Single-Hand Friendly) -->
-      <footer class="bottom-bar" id="bottom-bar">
-        <button id="btn-hold" class="tool-btn hold-btn" type="button" aria-label="暫存格 Hold">
-          <span class="tool-label">暫存</span>
-          <div id="hold-icon" class="tool-piece-box"></div>
-        </button>
-
-        <div class="queue-pill" aria-label="當前與下一個物件">
+        <!-- Current & Next Piece Queue Bar (above board) -->
+        <div id="piece-queue-bar" class="queue-pill piece-queue-bar" aria-label="當前與下一個物件">
           <div class="queue-slot current-slot">
             <span class="queue-tag">當前</span>
             <div id="current-piece-icon" class="queue-icon"></div>
@@ -185,6 +178,19 @@
             <div id="next-piece-icon" class="queue-icon next-icon"></div>
           </div>
         </div>
+
+        <div class="board-frame">
+          <div id="board" class="board-grid" role="grid" aria-label="6乘6遊戲棋盤"></div>
+        </div>
+        <div id="preview-banner" class="preview-banner hidden" aria-live="polite"></div>
+      </main>
+
+      <!-- Bottom Toolbar (Single-Hand Friendly 4-Button Grid) -->
+      <footer class="bottom-bar" id="bottom-bar">
+        <button id="btn-hold" class="tool-btn hold-btn" type="button" aria-label="暫存格 Hold">
+          <span class="tool-label">暫存</span>
+          <div id="hold-icon" class="tool-piece-box"></div>
+        </button>
 
         <button id="btn-shop" class="tool-btn" type="button" aria-label="道具商店">
           <span class="tool-icon" id="icon-shop-wrap"></span>

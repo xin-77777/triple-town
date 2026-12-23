@@ -1,6 +1,6 @@
 // Offline-first Service Worker for Triple Town PWA (relative paths for GitHub Pages)
 
-const CACHE_NAME = 'triple-town-cache-v1';
+const CACHE_NAME = 'triple-town-cache-v2';
 
 const PRECACHE_ASSETS = [
   './',
